@@ -24,13 +24,13 @@ func _update_physics(_delta) -> void:
 	var distance: float = parent.global_position.distance_to(target.global_position)
 	var direction: Vector2 = (target.global_position - parent.global_position).normalized()
 	if distance <= 50 && action_manager.actions.get("attack").action_available:
+		# set lockon true
+		lockon = true
 		# stop parent
 		parent.velocity = Vector2(0,0)
 		# start attack
 		var attack_direction: Vector2i = _get_attack_direction((parent.global_position - target.global_position).normalized())
 		action_manager._start_action("attack", attack_direction)
-		# set lockon true
-		lockon = true
 	else:
 		# follow target
 		parent.velocity = direction * SPEED

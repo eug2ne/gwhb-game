@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://dr4d5i7gefy27"]
+[gd_scene load_steps=34 format=3 uid="uid://dr4d5i7gefy27"]
 
 [ext_resource type="Material" uid="uid://cb32io5ggyuly" path="res://character/character shaders/enemy_material.tres" id="1_lu0ja"]
 [ext_resource type="Script" path="res://character/enemy/enemy.gd" id="2_7dloy"]
@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://ckk50b1g4byk4" path="res://assets/Small-8-Direction-Characters_by_AxulArt/Small-8-Direction-Characters_by_AxulArt.png" id="5_iah8y"]
 [ext_resource type="AudioStream" uid="uid://gxbcokh8j605" path="res://assets/sfx/enemy/enemy_damage.mp3" id="6_kxjpi"]
 [ext_resource type="Script" path="res://character/audio manager/Audio Manager.gd" id="6_vjgyx"]
-[ext_resource type="Script" path="res://character/action machine/ActionManager.gd" id="7_530ja"]
 [ext_resource type="AudioStream" uid="uid://cauc0krqkclcf" path="res://assets/sfx/enemy/enemy_death.mp3" id="7_22358"]
 [ext_resource type="AudioStream" uid="uid://dm8x5tay64tct" path="res://assets/sfx/enemy/enemy-move.mp3" id="7_l5clr"]
 [ext_resource type="PackedScene" uid="uid://blvlehvuw5oji" path="res://character/enemy/enemy actions/enemy_attack.tscn" id="8_ouk2h"]
@@ -15,7 +14,9 @@
 [ext_resource type="Script" path="res://character/enemy/enemy states/Enemy_Idle.gd" id="10_e0qw8"]
 [ext_resource type="AudioStream" uid="uid://cxvc27871eyfi" path="res://assets/sfx/enemy/enemy-debuff.mp3" id="10_giybw"]
 [ext_resource type="Script" path="res://character/enemy/enemy states/Attack.gd" id="11_6ge1p"]
+[ext_resource type="Script" path="res://character/action manager/ActionManager.gd" id="11_qp6sv"]
 [ext_resource type="Script" path="res://character/state machine/character states/Dead.gd" id="12_g4hox"]
+[ext_resource type="Script" path="res://actions/ActionResource.gd" id="13_l15p8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sv66i"]
 
@@ -407,6 +408,14 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_x6odc"]
 radius = 56.0
 
+[sub_resource type="Resource" id="Resource_huw33"]
+resource_local_to_scene = true
+script = ExtResource("13_l15p8")
+action_name = "enemy attack"
+base_damage = 40.0
+parry = false
+area = false
+
 [node name="Enemy" type="CharacterBody2D"]
 material = ExtResource("1_lu0ja")
 position = Vector2(2.08165e-12, -3)
@@ -466,13 +475,14 @@ collision_mask = 2
 shape = SubResource("CircleShape2D_x6odc")
 
 [node name="ActionManager" type="Node" parent="." node_paths=PackedStringArray("parent", "indicator", "basic_action")]
-script = ExtResource("7_530ja")
+script = ExtResource("11_qp6sv")
 parent = NodePath("..")
 indicator = NodePath("../Indicator")
 input_disabled = true
 basic_action = NodePath("Attack")
 
 [node name="Attack" parent="ActionManager" instance=ExtResource("8_ouk2h")]
+action_resource = SubResource("Resource_huw33")
 
 [node name="StateManager" type="Node" parent="." node_paths=PackedStringArray("initial_state", "parent", "action_manager", "indicator")]
 script = ExtResource("9_ano3f")
@@ -495,6 +505,7 @@ anim_key = "death"
 
 [connection signal="animation_finished" from="AnimationPlayer" to="StateManager/Dead" method="_on_animation_player_animation_finished"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="action_end" from="ActionManager/Attack" to="StateManager/Attack" method="_on_attack_action_end"]
 [connection signal="Transition" from="StateManager/Idle" to="StateManager" method="_set_current_state"]
 [connection signal="Transition" from="StateManager/Attack" to="StateManager" method="_set_current_state"]
 [connection signal="Transition" from="StateManager/Dead" to="StateManager" method="_set_current_state"]

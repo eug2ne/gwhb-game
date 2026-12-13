@@ -5,10 +5,10 @@ func _on_target_area_body_entered(body) -> void:
 	if body is Character && body.is_in_group(target_group):
 		target = body
 
-func _on_animation_finished(_anim_name: String) -> void:
+func _on_animation_finished(anim_name: String) -> void:
 	# deal damage on target
 	_deal_damage()
-	super(_anim_name)
+	super(anim_name)
 
 func _deal_damage() -> void:
 	if !target:

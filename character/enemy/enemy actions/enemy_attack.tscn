@@ -160,6 +160,7 @@ script = ExtResource("1_dbar0")
 distance = 50.0
 action_resource = ExtResource("2_bjib1")
 target_group = "pc"
+reusable = true
 cool_time = 3.5
 
 [node name="Area2D" type="Area2D" parent="."]
@@ -191,7 +192,6 @@ libraries = {
 [node name="Timers" type="Node" parent="."]
 
 [node name="CoolTimeTimer" type="Timer" parent="Timers"]
-one_shot = true
 
 [node name="LockOnTimer" type="Timer" parent="Timers"]
 one_shot = true

@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://ckk50b1g4byk4" path="res://assets/Small-8-Direction-Characters_by_AxulArt/Small-8-Direction-Characters_by_AxulArt.png" id="5_nctyh"]
 [ext_resource type="Script" path="res://character/player/movement controller/MovementController.gd" id="6_5u4s8"]
 [ext_resource type="Texture2D" uid="uid://cx41f8macyfwv" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/elf_m_idle_anim_f0.png" id="6_crxju"]
-[ext_resource type="Script" path="res://character/action machine/ActionManager.gd" id="7_q1rhv"]
+[ext_resource type="Script" path="res://character/action manager/ActionManager.gd" id="7_q1rhv"]
 [ext_resource type="Texture2D" uid="uid://du4sfnf60vafd" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/elf_m_idle_anim_f1.png" id="7_yaakl"]
 [ext_resource type="Texture2D" uid="uid://byaapnpkoy2kl" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/elf_m_idle_anim_f2.png" id="8_vk67w"]
 [ext_resource type="Texture2D" uid="uid://msdvc7m1ygrw" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/elf_m_idle_anim_f3.png" id="9_geqyt"]

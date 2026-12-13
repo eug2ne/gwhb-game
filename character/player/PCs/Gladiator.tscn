@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://dhlms7hwnjm" path="res://character/player/PC resources/Gladiator.tres" id="2_pipyw"]
 [ext_resource type="Script" path="res://character/player/movement controller/MovementController.gd" id="3_bxr2l"]
 [ext_resource type="PackedScene" uid="uid://coo8juutpxbgw" path="res://character/character indicator/Indicator.tscn" id="4_0yxy1"]
-[ext_resource type="Script" path="res://character/action machine/ActionManager.gd" id="4_tfyyi"]
+[ext_resource type="Script" path="res://character/action manager/ActionManager.gd" id="4_tfyyi"]
 [ext_resource type="PackedScene" uid="uid://cndercnoyvxu3" path="res://actions/PC actions/Gladiator/Attack.tscn" id="5_52j7o"]
 [ext_resource type="Script" path="res://character/player/PCs/DetectionArea.gd" id="5_d5qet"]
 [ext_resource type="Texture2D" uid="uid://mno3hwmdd5th" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/knight_f_idle_anim_f0.png" id="6_36fan"]
@@ -578,6 +578,7 @@ shape = SubResource("CircleShape2D_0m35v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_0n5gx")
+disabled = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 use_parent_material = true

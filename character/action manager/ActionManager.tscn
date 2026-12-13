@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://ds31pjm167kps"]
 
-[ext_resource type="Script" path="res://character/action machine/ActionManager.gd" id="1_61lom"]
+[ext_resource type="Script" path="res://character/action manager/ActionManager.gd" id="1_61lom"]
 
 [node name="ActionManager" type="Node"]
 script = ExtResource("1_61lom")
