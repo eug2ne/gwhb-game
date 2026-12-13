@@ -495,7 +495,6 @@ anim_key = "death"
 
 [connection signal="animation_finished" from="AnimationPlayer" to="StateManager/Dead" method="_on_animation_player_animation_finished"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="action_end" from="ActionManager/Attack" to="StateManager/Attack" method="_on_attack_action_end"]
 [connection signal="Transition" from="StateManager/Idle" to="StateManager" method="_set_current_state"]
 [connection signal="Transition" from="StateManager/Attack" to="StateManager" method="_set_current_state"]
 [connection signal="Transition" from="StateManager/Dead" to="StateManager" method="_set_current_state"]
