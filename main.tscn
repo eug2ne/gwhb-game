@@ -74,6 +74,7 @@ y_sort_enabled = true
 [node name="Gladiator" parent="PCs" instance=ExtResource("2_l72q6")]
 material = SubResource("ShaderMaterial_4gvr3")
 position = Vector2(368, 560)
+current = true
 
 [node name="Wizard" parent="PCs" instance=ExtResource("6_c2o31")]
 material = SubResource("ShaderMaterial_6vexe")

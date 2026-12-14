@@ -364,6 +364,8 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D/Area2D"]
 shape = SubResource("CircleShape2D_3s3rl")
 
+[node name="Effects" type="Node" parent="."]
+
 [node name="ThrowAudio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_vnbyx")
 

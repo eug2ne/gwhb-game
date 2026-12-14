@@ -134,6 +134,10 @@ disabled = true
 sprite_frames = SubResource("SpriteFrames_dnggb")
 animation = &"action"
 
+[node name="Effects" type="Node" parent="."]
+
+[node name="ActionAudio" type="AudioStreamPlayer" parent="."]
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 "": SubResource("AnimationLibrary_fp3rq")

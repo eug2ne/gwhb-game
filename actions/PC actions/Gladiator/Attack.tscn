@@ -176,6 +176,8 @@ shape = SubResource("RectangleShape2D_8yqhu")
 sprite_frames = SubResource("SpriteFrames_nn72j")
 animation = &"action"
 
+[node name="Effects" type="Node" parent="."]
+
 [node name="ActionAudio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("8_db4en")
 

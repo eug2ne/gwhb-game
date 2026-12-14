@@ -7,6 +7,7 @@ var revivable: bool
 @onready var indicator: CharacterIndicator = $Indicator
 @onready var action_manager: ActionManager = $ActionManager
 @onready var state_manager: StateManager = $StateManager
+@onready var effects_manager: EffectsManager = $EffectsManager
 @onready var effects_anim: AnimationPlayer = $EffectsAnimationPlayer
 @export var freeze_time_scale: float = 0.025 # DEFAULT for basic action
 @export var freeze_duration: float = 0.5 # DEFAULT for basic action

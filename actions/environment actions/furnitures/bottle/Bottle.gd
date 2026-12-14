@@ -115,6 +115,10 @@ func _on_target_area_body_entered(body: Node2D) -> void:
 		if damage < 0:
 			damage = 0
 		body._take_damage(damage, critical, parent)
+		# apply effect to target
+		for effect in effects.get_children():
+			effects.remove_child(effect)
+			body.effects_manager._add_effect(effect)
 
 func _on_anim_started(anim_name: String) -> void:
 	if (anim_name == "action"):

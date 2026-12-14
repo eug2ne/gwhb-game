@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://xn51gfhcr478"]
+
+[ext_resource type="Script" path="res://character/effects manager/EffectsManager.gd" id="1_kf6qa"]
+
+[node name="EffectsManager" type="Node"]
+script = ExtResource("1_kf6qa")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://djhobbciaxa7j"]
+[gd_scene load_steps=21 format=3 uid="uid://djhobbciaxa7j"]
 
 [ext_resource type="Script" path="res://actions/environment actions/furnitures/bottle/Bottle.gd" id="1_cqc7q"]
 [ext_resource type="Resource" uid="uid://xpt3qlcxcl1u" path="res://actions/environment actions/environment action resources/Bottle.tres" id="2_37yq8"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://35q61c7qk8st" path="res://actions/environment actions/furnitures/bottle/BottleParticle.tscn" id="2_u75qu"]
 [ext_resource type="AudioStream" uid="uid://c17jdols0uo6e" path="res://assets/sfx/bottle/bottle_throw.mp3" id="5_cje2a"]
 [ext_resource type="AudioStream" uid="uid://dmylm4r7k6pe2" path="res://assets/sfx/bottle/bottle_break.mp3" id="6_4onwm"]
+[ext_resource type="PackedScene" uid="uid://ctmp7ufmmb6su" path="res://actions/effect modules/effects/Stun.tscn" id="7_asnxl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5h4yk"]
 radius = 4.0
@@ -256,6 +257,9 @@ script = ExtResource("1_cqc7q")
 action_resource = ExtResource("2_37yq8")
 target_group = "enemy"
 freeze_time_scale = 0.2
+freeze_duration = null
+reusable = null
+cool_time = null
 
 [node name="BottleParticle" parent="." instance=ExtResource("2_u75qu")]
 
@@ -285,6 +289,10 @@ stream = ExtResource("5_cje2a")
 
 [node name="ActionAudio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_4onwm")
+
+[node name="Effects" type="Node" parent="."]
+
+[node name="Stun" parent="Effects" instance=ExtResource("7_asnxl")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

@@ -178,6 +178,8 @@ scale = Vector2(1.33333, 1.5)
 sprite_frames = SubResource("SpriteFrames_j2tkj")
 animation = &"action"
 
+[node name="Effects" type="Node" parent="."]
+
 [node name="AudioManager" type="Node" parent="."]
 script = ExtResource("10_hp3gw")
 

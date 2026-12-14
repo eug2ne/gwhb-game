@@ -19,6 +19,9 @@ var action_available: bool = true
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var action_audio: AudioStreamPlayer = $ActionAudio
 
+@onready var effects: Node = $Effects
+
+
 func _ready() -> void:
 	# disable target_area
 	target_area.visible = false
@@ -79,3 +82,6 @@ func _on_target_area_body_entered(body) -> void:
 		if damage < 0:
 			damage = 0
 		body._take_damage(damage, critical, parent)
+		# apply effect to target
+		for effect in effects.get_children():
+			body.effects_manager._add_effect(effect)

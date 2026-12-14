@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://dr4d5i7gefy27"]
+[gd_scene load_steps=35 format=3 uid="uid://dr4d5i7gefy27"]
 
 [ext_resource type="Material" uid="uid://cb32io5ggyuly" path="res://character/character shaders/enemy_material.tres" id="1_lu0ja"]
 [ext_resource type="Script" path="res://character/enemy/enemy.gd" id="2_7dloy"]
@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://character/action manager/ActionManager.gd" id="11_qp6sv"]
 [ext_resource type="Script" path="res://character/state machine/character states/Dead.gd" id="12_g4hox"]
 [ext_resource type="Script" path="res://actions/ActionResource.gd" id="13_l15p8"]
+[ext_resource type="Script" path="res://character/effects manager/EffectsManager.gd" id="18_rkev8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sv66i"]
 
@@ -502,6 +503,10 @@ anim_key = "attack"
 [node name="Dead" type="Node" parent="StateManager"]
 script = ExtResource("12_g4hox")
 anim_key = "death"
+
+[node name="EffectsManager" type="Node" parent="." node_paths=PackedStringArray("parent")]
+script = ExtResource("18_rkev8")
+parent = NodePath("..")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="StateManager/Dead" method="_on_animation_player_animation_finished"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
